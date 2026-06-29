@@ -10,7 +10,7 @@ export default function viewer() {
   const [room, setRoom] = useState('live-switch')
 
   const handleJoin = () => {
-    // wire this up to your room-joining logic
+    router.push("/liveMatches");
   }
 
   return (
@@ -23,7 +23,7 @@ export default function viewer() {
         <View className="self-start flex-row items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-900/60 border border-yellow-400/40 mb-5">
           <Radio size={13} color="#facc15" />
           <Text className="text-yellow-400 font-black text-xs tracking-widest">
-            BADMINTON LIVE
+            SPORTS LIVE
           </Text>
         </View>
 
