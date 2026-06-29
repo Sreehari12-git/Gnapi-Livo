@@ -1,6 +1,15 @@
 import { View, Text, Pressable, TextInput, ScrollView } from 'react-native'
 import { useState } from 'react'
 import { useRouter } from 'expo-router'
+import {
+  ChevronLeft,
+  Radio,
+  Lock,
+  AlertTriangle,
+  Eye,
+  EyeOff,
+  ShieldAlert,
+} from 'lucide-react-native'
 
 export default function Broadcaster() {
   const router = useRouter()
@@ -20,7 +29,7 @@ export default function Broadcaster() {
       return
     }
     setError('')
-    alert('Signing in as ' + email)
+    router.push('/broadcasterDashboard')
   }
 
   return (
@@ -34,13 +43,13 @@ export default function Broadcaster() {
           onPress={() => router.back()}
           className="flex-row items-center gap-2 mb-6"
         >
-          <Text className="text-white/60 text-base">←</Text>
+          <ChevronLeft size={18} color="rgba(255,255,255,0.6)" />
           <Text className="text-white/60 text-sm font-medium">Back to dashboard</Text>
         </Pressable>
 
         <View className="flex-row items-center gap-3 mb-1">
           <View className="w-10 h-10 rounded-xl bg-yellow-400/20 border border-yellow-400/40 items-center justify-center">
-            <Text className="text-xl">📡</Text>
+            <Radio size={20} color="#facc15" />
           </View>
           <Text className="text-white text-3xl font-black">Broadcaster</Text>
         </View>
@@ -50,7 +59,10 @@ export default function Broadcaster() {
       </View>
 
       <View className="bg-yellow-400 px-6 py-2 flex-row justify-between items-center">
-        <Text className="text-emerald-950 font-black text-xs tracking-wider">🔒 RESTRICTED AREA</Text>
+        <View className="flex-row items-center gap-1.5">
+          <Lock size={12} color="#022c22" strokeWidth={2.75} />
+          <Text className="text-emerald-950 font-black text-xs tracking-wider">RESTRICTED AREA</Text>
+        </View>
         <Text className="text-emerald-950 font-black text-xs">CREDENTIALS REQUIRED</Text>
       </View>
 
@@ -58,7 +70,7 @@ export default function Broadcaster() {
         <View className="bg-slate-800/80 rounded-3xl p-6 border border-white/10">
           <View className="flex-row items-center gap-3 mb-6">
             <View className="w-12 h-12 rounded-full bg-slate-700 border border-white/10 items-center justify-center">
-              <Text className="text-2xl">🔒</Text>
+              <Lock size={22} color="rgba(255,255,255,0.8)" />
             </View>
             <View>
               <Text className="text-white text-lg font-black">Broadcaster login</Text>
@@ -69,8 +81,9 @@ export default function Broadcaster() {
           </View>
 
           {error !== '' && (
-            <View className="bg-red-500/15 border border-red-500/30 rounded-xl px-4 py-3 mb-4">
-              <Text className="text-red-400 text-xs font-semibold">⚠ {error}</Text>
+            <View className="bg-red-500/15 border border-red-500/30 rounded-xl px-4 py-3 mb-4 flex-row items-center gap-2">
+              <AlertTriangle size={14} color="#f87171" />
+              <Text className="text-red-400 text-xs font-semibold flex-1">{error}</Text>
             </View>
           )}
 
@@ -110,11 +123,13 @@ export default function Broadcaster() {
               />
               <Pressable
                 onPress={() => setShowPassword(!showPassword)}
-                className="absolute right-4 top-3"
+                className="absolute right-4 top-0 bottom-0 items-center justify-center"
               >
-                <Text className="text-white/30 text-sm">
-                  {showPassword ? '🙈' : '👁'}
-                </Text>
+                {showPassword ? (
+                  <EyeOff size={18} color="rgba(255,255,255,0.35)" />
+                ) : (
+                  <Eye size={18} color="rgba(255,255,255,0.35)" />
+                )}
               </Pressable>
             </View>
           </View>
@@ -130,7 +145,7 @@ export default function Broadcaster() {
 
         </View>
         <View className="flex-row items-start gap-2 mt-4 px-2">
-          <Text className="text-yellow-400/60 text-xs">🔐</Text>
+          <ShieldAlert size={14} color="rgba(250,204,21,0.6)" style={{ marginTop: 1 }} />
           <Text className="text-white/25 text-xs leading-relaxed flex-1">
             This area is restricted to authorized directors only. Unauthorized access attempts are logged.
           </Text>

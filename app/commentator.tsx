@@ -1,6 +1,13 @@
 import { View, Text, Pressable, TextInput, ScrollView } from 'react-native'
 import { useState } from 'react'
 import { useRouter } from 'expo-router'
+import {
+  ChevronLeft,
+  Mic,
+  MicOff,
+  Circle,
+  Square,
+} from 'lucide-react-native'
 
 export default function Commentator() {
   const router = useRouter()
@@ -24,13 +31,13 @@ export default function Commentator() {
           onPress={() => router.back()}
           className="flex-row items-center gap-2 mb-6"
         >
-          <Text className="text-white/60 text-base">←</Text>
+          <ChevronLeft size={18} color="rgba(255,255,255,0.6)" />
           <Text className="text-white/60 text-sm font-medium">Back to dashboard</Text>
         </Pressable>
 
         <View className="flex-row items-center gap-3 mb-1">
           <View className="w-10 h-10 rounded-xl bg-purple-500/20 border border-purple-500/40 items-center justify-center">
-            <Text className="text-xl">🎙</Text>
+            <Mic size={20} color="#c084fc" />
           </View>
           <Text className="text-white text-3xl font-black">Commentator</Text>
         </View>
@@ -40,7 +47,10 @@ export default function Commentator() {
       </View>
 
       <View className="bg-yellow-400 px-6 py-2 flex-row justify-between items-center">
-        <Text className="text-emerald-950 font-black text-xs tracking-wider">🎙 COMMENTARY BOOTH</Text>
+        <View className="flex-row items-center gap-1.5">
+          <Mic size={12} color="#022c22" strokeWidth={2.75} />
+          <Text className="text-emerald-950 font-black text-xs tracking-wider">COMMENTARY BOOTH</Text>
+        </View>
         <View className="flex-row items-center gap-1">
           <View className={`w-2 h-2 rounded-full ${isLive ? 'bg-red-600' : 'bg-slate-600'}`} />
           <Text className="text-emerald-950 font-black text-xs">
@@ -91,10 +101,15 @@ export default function Commentator() {
               setIsMuted(false)         
               setMicLevel(isLive ? 0 : 72)
             }}
-            className={`px-6 py-3 rounded-xl ${isLive ? 'bg-red-500 active:bg-red-600' : 'bg-white active:bg-white/80'}`}
+            className={`flex-row items-center gap-2 px-6 py-3 rounded-xl ${isLive ? 'bg-red-500 active:bg-red-600' : 'bg-white active:bg-white/80'}`}
           >
+            {isLive ? (
+              <Square size={14} color="#ffffff" fill="#ffffff" />
+            ) : (
+              <Circle size={14} color="#dc2626" fill="#dc2626" />
+            )}
             <Text className={`font-black text-sm ${isLive ? 'text-white' : 'text-slate-900'}`}>
-              {isLive ? '⏹  Stop' : '⏺  Go Live'}
+              {isLive ? 'Stop' : 'Go Live'}
             </Text>
           </Pressable>
 
@@ -104,14 +119,19 @@ export default function Commentator() {
                 setIsMuted(!isMuted)
                 setMicLevel(isMuted ? 72 : 0)  
               }}
-              className={`px-5 py-3 rounded-xl border ${
+              className={`flex-row items-center gap-2 px-5 py-3 rounded-xl border ${
                 isMuted
                   ? 'bg-orange-500/20 border-orange-500/50 active:bg-orange-500/30'
                   : 'bg-slate-800 border-white/15 active:bg-slate-700'
               }`}
             >
+              {isMuted ? (
+                <MicOff size={15} color="#fb923c" />
+              ) : (
+                <Mic size={15} color="rgba(255,255,255,0.7)" />
+              )}
               <Text className={`font-bold text-sm ${isMuted ? 'text-orange-400' : 'text-white/70'}`}>
-                {isMuted ? '🔇  Unmute' : '🎙  Mute'}
+                {isMuted ? 'Unmute' : 'Mute'}
               </Text>
             </Pressable>
           )}
@@ -131,7 +151,14 @@ export default function Commentator() {
         <View className="bg-slate-800/80 rounded-2xl p-5 border border-white/10">
           <View className="flex-row justify-between items-center mb-3">
             <Text className="text-white/60 text-sm font-semibold">Mic level</Text>
-            <Text className="text-white/40 text-sm">{isMuted ? '🔇 Muted' : `${micLevel}%`}</Text>
+            {isMuted ? (
+              <View className="flex-row items-center gap-1.5">
+                <MicOff size={13} color="rgba(255,255,255,0.4)" />
+                <Text className="text-white/40 text-sm">Muted</Text>
+              </View>
+            ) : (
+              <Text className="text-white/40 text-sm">{micLevel}%</Text>
+            )}
           </View>
           <View className="h-2 bg-slate-700 rounded-full overflow-hidden">
             <View
@@ -162,13 +189,22 @@ export default function Commentator() {
           </View>
           <View className="flex-1 bg-slate-800/80 rounded-2xl p-4 border border-white/10">
             <Text className="text-white/40 text-xs uppercase tracking-wider mb-1">Status</Text>
-            <Text className={`font-bold text-sm ${
-              isLive && !isMuted ? 'text-red-400' :
-              isLive && isMuted  ? 'text-orange-400' :
-              'text-white/40'
-            }`}>
-              {isLive ? (isMuted ? '🔇 Muted' : '🔴 On Air') : '⚫ Idle'}
-            </Text>
+            <View className="flex-row items-center gap-1.5">
+              {isLive && isMuted && <MicOff size={13} color="#fb923c" />}
+              {isLive && !isMuted && (
+                <Circle size={9} color="#f87171" fill="#f87171" />
+              )}
+              {!isLive && (
+                <Circle size={9} color="rgba(255,255,255,0.4)" fill="rgba(255,255,255,0.4)" />
+              )}
+              <Text className={`font-bold text-sm ${
+                isLive && !isMuted ? 'text-red-400' :
+                isLive && isMuted  ? 'text-orange-400' :
+                'text-white/40'
+              }`}>
+                {isLive ? (isMuted ? 'Muted' : 'On Air') : 'Idle'}
+              </Text>
+            </View>
           </View>
         </View>
 

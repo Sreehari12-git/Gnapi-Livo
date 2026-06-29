@@ -1,6 +1,15 @@
 import { View, Text, Pressable, TextInput, ScrollView } from 'react-native'
 import { useState } from 'react'
 import { useRouter } from 'expo-router'
+import {
+  ChevronLeft,
+  Video,
+  Radio,
+  RefreshCw,
+  Camera,
+  Circle,
+  Square,
+} from 'lucide-react-native'
 
 export default function Capturer() {
   const router = useRouter()
@@ -21,13 +30,13 @@ export default function Capturer() {
           onPress={() => router.back()}
           className="flex-row items-center gap-2 mb-6"
         >
-          <Text className="text-white/60 text-base">←</Text>
+          <ChevronLeft size={18} color="rgba(255,255,255,0.6)" />
           <Text className="text-white/60 text-sm font-medium">Back to dashboard</Text>
         </Pressable>
 
         <View className="flex-row items-center gap-3 mb-1">
           <View className="w-10 h-10 rounded-xl bg-blue-500/20 border border-blue-500/40 items-center justify-center">
-            <Text className="text-xl">🎥</Text>
+            <Video size={20} color="#60a5fa" />
           </View>
           <Text className="text-white text-3xl font-black">Capturer</Text>
         </View>
@@ -37,7 +46,10 @@ export default function Capturer() {
       </View>
 
       <View className="bg-yellow-400 px-6 py-2 flex-row justify-between items-center">
-        <Text className="text-emerald-950 font-black text-xs tracking-wider">📡 CAPTURE STATION</Text>
+        <View className="flex-row items-center gap-1.5">
+          <Radio size={12} color="#022c22" strokeWidth={2.75} />
+          <Text className="text-emerald-950 font-black text-xs tracking-wider">CAPTURE STATION</Text>
+        </View>
         <View className="flex-row items-center gap-1">
           <View className={`w-2 h-2 rounded-full ${isLive ? 'bg-red-600' : 'bg-slate-600'}`} />
           <Text className="text-emerald-950 font-black text-xs">
@@ -78,10 +90,15 @@ export default function Capturer() {
         <View className="flex-row items-center gap-3 flex-wrap">
           <Pressable
             onPress={() => setIsLive(!isLive)}
-            className={`px-6 py-3 rounded-xl ${isLive ? 'bg-red-500 active:bg-red-600' : 'bg-white active:bg-white/80'}`}
+            className={`flex-row items-center gap-2 px-6 py-3 rounded-xl ${isLive ? 'bg-red-500 active:bg-red-600' : 'bg-white active:bg-white/80'}`}
           >
+            {isLive ? (
+              <Square size={14} color="#ffffff" fill="#ffffff" />
+            ) : (
+              <Circle size={14} color="#dc2626" fill="#dc2626" />
+            )}
             <Text className={`font-black text-sm ${isLive ? 'text-white' : 'text-slate-900'}`}>
-              {isLive ? '⏹  Stop' : '⏺  Go Live'}
+              {isLive ? 'Stop' : 'Go Live'}
             </Text>
           </Pressable>
 
@@ -89,7 +106,7 @@ export default function Capturer() {
             onPress={() => setCamera(c => c === 'front' ? 'back' : 'front')}
             className="flex-row items-center gap-2 px-4 py-3 rounded-xl border border-white/15 bg-slate-800 active:bg-slate-700"
           >
-            <Text className="text-base">🔄</Text>
+            <RefreshCw size={15} color="rgba(255,255,255,0.8)" />
             <Text className="text-white/80 font-semibold text-sm">
               Switch to {camera === 'front' ? 'back' : 'front'} camera
             </Text>
@@ -108,7 +125,7 @@ export default function Capturer() {
         >
           {!isLive ? (
             <View className="flex-1 items-center justify-center gap-3">
-              <Text className="text-5xl">📷</Text>
+              <Camera size={44} color="rgba(255,255,255,0.25)" />
               <Text className="text-white/30 text-sm">Camera preview will appear here</Text>
               <Text className="text-white/20 text-xs">Tap Go Live to start streaming</Text>
             </View>
@@ -134,9 +151,16 @@ export default function Capturer() {
           </View>
           <View className="flex-1 bg-slate-800/80 rounded-2xl p-4 border border-white/10">
             <Text className="text-white/40 text-xs uppercase tracking-wider mb-1">Status</Text>
-            <Text className={`font-bold text-sm ${isLive ? 'text-red-400' : 'text-white/40'}`}>
-              {isLive ? '🔴 Live' : '⚫ Idle'}
-            </Text>
+            <View className="flex-row items-center gap-1.5">
+              <Circle
+                size={9}
+                color={isLive ? '#f87171' : 'rgba(255,255,255,0.4)'}
+                fill={isLive ? '#f87171' : 'rgba(255,255,255,0.4)'}
+              />
+              <Text className={`font-bold text-sm ${isLive ? 'text-red-400' : 'text-white/40'}`}>
+                {isLive ? 'Live' : 'Idle'}
+              </Text>
+            </View>
           </View>
         </View>
 
