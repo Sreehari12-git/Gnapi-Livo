@@ -18,11 +18,16 @@ model Login {
   id Int @id @default(autoincrement())
   email String @unique
   password String 
+
+  events  EventInfo[]
 }
 
 model EventInfo  {
   id String @id @default(uuid())
   name String
+  createdBy Int
+
+  creator Login @relation(fields: [createdBy], references: [id])
 
   matchHistories MatchHistory[]
 }
