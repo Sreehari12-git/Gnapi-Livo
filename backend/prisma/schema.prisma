@@ -14,9 +14,27 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
-model broadcasterLogin {
+model Login {
   id Int @id @default(autoincrement())
   email String @unique
   password String 
+}
+
+model EventInfo  {
+  id String @id @default(uuid())
+  name String
+
+  matchHistories MatchHistory[]
+}
+
+model MatchHistory {
+  id         String    @id @default(uuid())
+  eventId    String
+  teamAName  String
+  teamBName  String
+  teamAScore Int
+  teamBScore Int
+
+  event EventInfo @relation(fields: [eventId], references: [id])
 }
 
