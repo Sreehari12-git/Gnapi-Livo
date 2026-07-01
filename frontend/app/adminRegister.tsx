@@ -3,6 +3,7 @@ import { useState } from 'react'
 import { useRouter } from 'expo-router'
 import { ArrowRight, ShieldCheck, Mail, Lock, Eye, EyeOff } from 'lucide-react-native'
 import { adminRegister } from './services/auth'
+import * as SecureStore from "expo-secure-store"
 
 export default function AdminRegister() {
   const router = useRouter()
@@ -29,6 +30,7 @@ const handleContinue = async () => {
 
   try {
     const data = await adminRegister(email, password);
+    await SecureStore.setItemAsync("adminId", data.user.id.toString());    
     router.push("/controlPanelRegister");
   } catch (err: any) {
     if (err.response) {

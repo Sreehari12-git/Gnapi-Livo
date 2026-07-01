@@ -116,7 +116,7 @@ export class AuthService {
   }
 
   async controlPanelRegister(registerDto: ControlPanelRegisterDto) {
-  const { name, email, password } = registerDto;
+  const { name, email, password, adminId } = registerDto;
 
   const existingUser = await this.prisma.controlPanelLogin.findUnique({
     where: {
@@ -135,6 +135,7 @@ export class AuthService {
       name,
       email,
       password: hashedPassword,
+      admin: { connect: {id: adminId}},
     },
   });
 

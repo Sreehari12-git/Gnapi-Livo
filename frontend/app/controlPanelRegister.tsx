@@ -11,6 +11,9 @@ import {
 import { useState } from 'react'
 import { useRouter } from 'expo-router'
 import { ShieldCheck, Mail, Lock, User, EyeOff, Eye, ArrowRight, AtSign } from 'lucide-react-native'
+import { controlPanelRegister } from './services/auth'
+import * as SecureStore from "expo-secure-store";
+
 
 export default function ControlPanelRegister() {
   const router = useRouter()
@@ -41,10 +44,13 @@ export default function ControlPanelRegister() {
     setError(null)
     setLoading(true)
     try {
-      // TODO: Hook up your account registration API endpoint here
-      await new Promise((resolve) => setTimeout(resolve, 600))
-
-      // Navigate to the next step of registration
+      const adminId = await SecureStore.getItemAsync("adminId");
+      if (!adminId) {
+        setError("Admin not found. Please log in again.");
+        return;
+      }
+      const data = await controlPanelRegister(name,email,password, Number(adminId));
+      console.log(data);
       router.push('/organisers')
     } catch {
       setError('Something went wrong. Try again.')

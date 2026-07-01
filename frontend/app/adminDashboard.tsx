@@ -180,7 +180,7 @@ function CreateEventPanel() {
         />
       </View>
 
-      <View className="mb-6">
+      {/* <View className="mb-6">
         <FieldLabel>Room name</FieldLabel>
         <DarkInput
           value={room}
@@ -191,7 +191,7 @@ function CreateEventPanel() {
           }}
           placeholder="live-switch"
         />
-      </View>
+      </View> */}
 
       <PrimaryButton
         label="Create event"

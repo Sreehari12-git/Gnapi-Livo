@@ -8,9 +8,13 @@ import {
   Circle,
   Square,
 } from 'lucide-react-native'
+import EventIdGate from './Eventidgate'
 
 export default function Commentator() {
   const router = useRouter()
+
+  // Gate: no dashboard access until an event ID has been submitted.
+  const [eventId, setEventId] = useState<string | null>(null)
 
   const [identity, setIdentity] = useState('comm-jc2o4g')
   const [displayName, setDisplayName] = useState('Commentator')
@@ -18,6 +22,22 @@ export default function Commentator() {
   const [isLive, setIsLive] = useState(false)
   const [isMuted, setIsMuted] = useState(false)
   const [micLevel, setMicLevel] = useState(0)
+
+  if (!eventId) {
+    return (
+      <EventIdGate
+        title="Commentator"
+        subtitle="Enter the event ID to join the commentary booth."
+        accentIcon={<Mic size={20} color="#c084fc" />}
+        accentBg="bg-purple-500/20"
+        accentBorder="border-purple-500/40"
+        onSubmit={(id) => {
+          setEventId(id)
+          setRoom(id) // default the room to the event ID; still editable below
+        }}
+      />
+    )
+  }
 
   return (
     <ScrollView
@@ -59,7 +79,14 @@ export default function Commentator() {
         </View>
       </View>
 
-      <View className="px-6 mt-6 gap-4">
+      <View className="px-6 mt-4">
+        <View className="flex-row items-center gap-1.5 px-3 py-1.5 rounded-full bg-slate-800 border border-white/10 self-start">
+          <Text className="text-white/40 text-xs">Event</Text>
+          <Text className="text-white/70 text-xs font-bold">{eventId}</Text>
+        </View>
+      </View>
+
+      <View className="px-6 mt-4 gap-4">
 
         <View className="flex-row gap-3">
           <View className="flex-1">

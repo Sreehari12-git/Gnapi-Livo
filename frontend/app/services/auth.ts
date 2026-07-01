@@ -2,7 +2,7 @@ import { api } from "./api";
 
 export const adminRegister = async (
   email: string,
-  password: string
+  password: string,
 ) => {
   const response = await api.post("/auth/admin/register", {
     email,
@@ -27,12 +27,15 @@ export const adminLogin = async (
 export const controlPanelRegister = async (
   name: string,
   email: string,
-  password: string
+  password: string,
+  adminId: number
+
 ) => {
   const response = await api.post("/auth/control-panel/register", {
     name,
     email,
     password,
+    adminId
   });
 
   return response.data;
