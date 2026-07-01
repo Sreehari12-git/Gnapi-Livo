@@ -18,6 +18,7 @@ import {
   ShieldCheck,
   Users,
 } from 'lucide-react-native'
+import { adminLogin } from './services/auth'
 
 type TabKey = 'capturer' | 'commentator' | 'broadcaster' | 'admin'
 
@@ -511,20 +512,37 @@ function AdminPanel() {
   const [password, setPassword] = useState('')
   const [showPassword, setShowPassword] = useState(false)
   const [error, setError] = useState('')
+  const [loading, setLoading] = useState(false);
 
-  const handleSignIn = () => {
+
+    const handleSignIn = async () => {
     if (!email || !password) {
-      setError('Please enter both email and password.')
-      return
+      setError("Please enter both email and password.");
+      return;
     }
-    if (!email.includes('@')) {
-      setError('Please enter a valid email address.')
-      return
+
+    if (!email.includes("@")) {
+      setError("Please enter a valid email address.");
+      return;
     }
-    setError('')
-    // Authenticated admin flow lives on its own gated screen.
-    router.push('/adminDashboard')
-  }
+
+    setError("");
+    setLoading(true);
+
+    try {
+      const data = await adminLogin(email, password);
+
+      router.replace("/adminDashboard");
+    } catch (error: any) {
+      if (error.response?.data?.message) {
+        setError(error.response.data.message);
+      } else {
+        setError("Unable to connect to the server.");
+      }
+    } finally {
+      setLoading(false);
+    }
+  };
 
   return (
     <View>

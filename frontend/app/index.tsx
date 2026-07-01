@@ -2,6 +2,7 @@ import { View, Text, Pressable, ScrollView, TextInput, ActivityIndicator, Keyboa
 import { useState } from 'react'
 import { Link, useRouter, type Href } from 'expo-router'
 import { Search, Plus, Circle, History, Trophy, X, Eye, ShieldCheck, Mail, Lock, EyeOff, ArrowRight } from 'lucide-react-native'
+import { controlPanelLogin } from './services/auth'
 
 type Match = {
   id: string
@@ -388,12 +389,16 @@ function ControlPanelScreen() {
     setError(null)
     setLoading(true)
     try {
-      // TODO: hook up real auth here
-      await new Promise((resolve) => setTimeout(resolve, 600))
+      const data = await controlPanelLogin(email,password);
       router.push('/organisers')
-    } catch {
-      setError('Something went wrong. Try again.')
-    } finally {
+    }  catch (error: any) {
+        if (error.response) {
+          setError(error.response.data.message);
+        } else {
+          setError('Unable to connect to the server.');
+      }
+    }
+    finally {
       setLoading(false)
     }
   }
@@ -408,7 +413,6 @@ function ControlPanelScreen() {
         contentContainerStyle={{ flexGrow: 1, paddingBottom: 140 }}
         keyboardShouldPersistTaps="handled"
       >
-        {/* Header */}
         <View className="px-6 pt-16 pb-10 items-center">
           <View className="w-16 h-16 rounded-2xl bg-orange-500/15 border-2 border-orange-500 items-center justify-center mb-5">
             <ShieldCheck size={28} color="#f97316" />
