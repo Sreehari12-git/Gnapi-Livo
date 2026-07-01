@@ -5,8 +5,6 @@ import { createEvent } from './services/event'
 import * as SecureStore from 'expo-secure-store'
 import { CalendarPlus, ChevronLeft, Shield } from 'lucide-react-native'
 
-/* ------------------------------- Shared bits ------------------------------ */
-
 function Eyebrow({ label }: { label: string }) {
   return (
     <View className="flex-row items-center gap-2 mb-3">
@@ -76,8 +74,6 @@ function PrimaryButton({
     </Pressable>
   )
 }
-
-/* ------------------------------- Main panel ------------------------------- */
 
 export default function CreateEventPanel() {
   const router = useRouter()
@@ -173,3 +169,4 @@ export default function CreateEventPanel() {
     </View>
   )
 }
+

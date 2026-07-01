@@ -69,7 +69,6 @@ export default function ControlPanelRegister() {
         contentContainerStyle={{ flexGrow: 1, paddingBottom: 60 }}
         keyboardShouldPersistTaps="handled"
       >
-        {/* Header */}
         <View className="px-6 pt-16 pb-10 items-center">
           <View className="w-16 h-16 rounded-2xl bg-orange-500/15 border-2 border-orange-500 items-center justify-center mb-5">
             <ShieldCheck size={28} color="#f97316" />
@@ -88,9 +87,7 @@ export default function ControlPanelRegister() {
           </Text>
         </View>
 
-        {/* Form */}
         <View className="mx-6 gap-3.5">
-          {/* Full name */}
           <View className="bg-white/[0.06] rounded-2xl border border-white/10 px-4 flex-row items-center">
             <User size={16} color="rgba(255,255,255,0.3)" />
             <TextInput
@@ -103,21 +100,6 @@ export default function ControlPanelRegister() {
             />
           </View>
 
-          {/* Username Field */}
-          <View className="bg-white/[0.06] rounded-2xl border border-white/10 px-4 flex-row items-center">
-            <AtSign size={16} color="rgba(255,255,255,0.3)" />
-            <TextInput
-              value={username}
-              onChangeText={setUsername}
-              placeholder="Username"
-              placeholderTextColor="rgba(255,255,255,0.3)"
-              autoCapitalize="none"
-              autoCorrect={false}
-              className="flex-1 text-white py-4 pl-2.5 text-base"
-            />
-          </View>
-
-          {/* Email */}
           <View className="bg-white/[0.06] rounded-2xl border border-white/10 px-4 flex-row items-center">
             <Mail size={16} color="rgba(255,255,255,0.3)" />
             <TextInput
@@ -132,7 +114,6 @@ export default function ControlPanelRegister() {
             />
           </View>
 
-          {/* Password */}
           <View className="bg-white/[0.06] rounded-2xl border border-white/10 px-4 flex-row items-center">
             <Lock size={16} color="rgba(255,255,255,0.3)" />
             <TextInput
@@ -154,7 +135,6 @@ export default function ControlPanelRegister() {
             </Pressable>
           </View>
 
-          {/* Confirm password */}
           <View className="bg-white/[0.06] rounded-2xl border border-white/10 px-4 flex-row items-center">
             <Lock size={16} color="rgba(255,255,255,0.3)" />
             <TextInput
@@ -173,7 +153,6 @@ export default function ControlPanelRegister() {
             <Text className="text-red-400 text-xs font-medium">{error}</Text>
           )}
 
-          {/* Submit */}
           <Pressable
             onPress={handleRegister}
             disabled={loading}
@@ -192,7 +171,6 @@ export default function ControlPanelRegister() {
           </Pressable>
         </View>
 
-        {/* Footer — back to Sign In */}
         <View className="flex-row items-center justify-center gap-1.5 mt-8">
           <Text className="text-white/35 text-sm">Already have an account?</Text>
           <Pressable onPress={() => router.dismissTo('/')}>
@@ -203,3 +181,4 @@ export default function ControlPanelRegister() {
     </KeyboardAvoidingView>
   )
 }
+

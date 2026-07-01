@@ -30,5 +30,16 @@ export const deleteEvent = async(id: string) => {
     return response.data;
 }
 
+export const validateSession = async (
+  adminId: number,
+  eventId: string
+) => {
+  const response = await api.post("/event/validate", {
+    adminId,
+    eventId,
+  });
+
+  return response.data;
+};
 
 

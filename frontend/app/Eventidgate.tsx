@@ -1,6 +1,8 @@
 import { View, Text, Pressable, TextInput } from 'react-native'
 import { KeyRound, AlertTriangle, ArrowRight } from 'lucide-react-native'
 import { useState } from 'react'
+import { validateSession } from './services/event'
+import * as SecureStore from "expo-secure-store"
 
 type EventIdGateProps = {
   title: string
@@ -12,11 +14,6 @@ type EventIdGateProps = {
   initialValue?: string
 }
 
-/**
- * Blocking "enter Event ID" screen shown before a Capturer / Commentator
- * dashboard is reachable. Matches the emerald-900 header + yellow strip
- * pattern used across the rest of the app.
- */
 export default function EventIdGate({
   title,
   subtitle,
@@ -29,14 +26,25 @@ export default function EventIdGate({
   const [eventId, setEventId] = useState(initialValue)
   const [error, setError] = useState('')
 
-  const handleSubmit = () => {
-    const trimmed = eventId.trim()
-    if (!trimmed) {
-      setError('Please enter an event ID to continue.')
-      return
-    }
-    setError('')
-    onSubmit(trimmed)
+  const handleSubmit = async() => {
+    const trimmed = eventId.trim();
+        try {
+            const adminId = await SecureStore.getItemAsync("adminId");
+    
+            if (!adminId) {
+              setError("Admin session not found. Please login again.");
+              return;
+            }
+    
+            await validateSession(Number(adminId), trimmed);
+            onSubmit(trimmed);
+          } catch (error: any) {
+            if (error.response?.data?.message) {
+              setError(error.response.data.message);
+            } else {
+              setError("Invalid Event ID.");
+            }
+          }
   }
 
   return (

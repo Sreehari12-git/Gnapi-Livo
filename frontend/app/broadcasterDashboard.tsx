@@ -263,7 +263,7 @@ export default function BroadcasterDashboard() {
 
   return (
     <ScrollView className="flex-1 bg-white" contentContainerStyle={{ paddingBottom: 48 }}>
-      <View className="px-6 pt-14 flex-row items-center justify-between">
+      {/* <View className="px-6 pt-14 flex-row items-center justify-between">
         <Pressable onPress={() => router.push('/')} className="flex-row items-center gap-2">
           <ChevronLeft size={18} color="#6b7280" />
           <Text className="text-gray-500 text-sm">Back to dashboard</Text>
@@ -272,7 +272,7 @@ export default function BroadcasterDashboard() {
           <LogOut size={14} color="#9ca3af" />
           <Text className="text-gray-400 text-sm">Log out</Text>
         </Pressable>
-      </View>
+      </View> */}
 
       <View className="px-6 mt-8">
         <Text className="text-black text-3xl font-bold">Broadcaster</Text>

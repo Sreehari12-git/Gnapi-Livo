@@ -2,6 +2,7 @@ import { Body, Controller, Delete, Get, Param, Patch, Post, Req, UseGuards } fro
 import { EventService } from './event.service';
 import { CreateEventDto } from './dto/create.event.dto';
 import { UpdateEventDto } from './dto/update-event.dto';
+import { ValidateSessionDto } from './dto/validate.session.dto';
 
 @Controller('event')
 export class EventController {
@@ -26,5 +27,10 @@ export class EventController {
   @Delete(':id')
   async deleteEvent(@Param('id') id: string) {
     return this.eventService.deleteEvent(id);
+  }
+
+  @Post('validate')
+  async validateSession(@Body() validateSessionDto: ValidateSessionDto,) {
+    return this.eventService.validateSession(validateSessionDto);
   }
 }

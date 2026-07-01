@@ -431,7 +431,6 @@ function ControlPanelScreen() {
           </Text>
         </View>
 
-        {/* Form */}
         <View className="mx-6 gap-3.5">
           <View className="bg-white/[0.06] rounded-2xl border border-white/10 px-4 flex-row items-center">
             <Mail size={16} color="rgba(255,255,255,0.3)" />

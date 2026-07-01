@@ -12,10 +12,7 @@ import EventIdGate from './Eventidgate'
 
 export default function Commentator() {
   const router = useRouter()
-
-  // Gate: no dashboard access until an event ID has been submitted.
   const [eventId, setEventId] = useState<string | null>(null)
-
   const [identity, setIdentity] = useState('comm-jc2o4g')
   const [displayName, setDisplayName] = useState('Commentator')
   const [room, setRoom] = useState('live-switch')
@@ -33,7 +30,7 @@ export default function Commentator() {
         accentBorder="border-purple-500/40"
         onSubmit={(id) => {
           setEventId(id)
-          setRoom(id) // default the room to the event ID; still editable below
+          setRoom(id) 
         }}
       />
     )

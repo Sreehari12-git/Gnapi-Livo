@@ -3,6 +3,7 @@ import { PrismaService } from '../prisma/prisma.service';
 import { CreateEventDto } from './dto/create.event.dto';
 import { connect } from 'http2';
 import { UpdateEventDto } from './dto/update-event.dto';
+import { ValidateSessionDto } from './dto/validate.session.dto';
 
 @Injectable()
 export class EventService {
@@ -81,5 +82,28 @@ async deleteEvent(id: string) {
   });
 
   return { message: 'Event deleted successfully' };
+}
+
+
+async validateSession(dto: ValidateSessionDto) {
+  const { adminId, eventId } = dto;
+
+  const event = await this.prisma.eventInfo.findFirst({
+    where: {
+      id: eventId,
+      createdBy: adminId,
+    },
+  });
+
+  if (!event) {
+    throw new NotFoundException(
+      'Admin or Event not found'
+    );
+  }
+
+  return {
+    message: 'Session validated',
+    event,
+  };
 }
 }

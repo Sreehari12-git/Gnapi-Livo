@@ -47,10 +47,6 @@ const TABS: Tab[] = [
   { key: 'admin', label: 'Admin', Icon: ShieldCheck },
 ]
 
-/* ----------------------------- Capturer ----------------------------- */
-
-// eventId is local to this panel only — the Capturer role has to submit
-// its own event ID; it is not shared with the Commentator panel.
 function CapturerPanel() {
   const [eventId, setEventId] = useState<string | null>(null)
   const [identity, setIdentity] = useState('cam-aldmmy')
@@ -226,10 +222,6 @@ function CapturerPanel() {
   )
 }
 
-/* --------------------------- Commentator ----------------------------- */
-
-// eventId is local to this panel only — the Commentator role has to submit
-// its own event ID; it is not shared with the Capturer panel.
 function CommentatorPanel() {
   const [eventId, setEventId] = useState<string | null>(null)
   const [identity, setIdentity] = useState('comm-jc2o4g')
@@ -449,7 +441,6 @@ function CommentatorPanel() {
   )
 }
 
-/* --------------------------- Broadcaster ------------------------------ */
 
 type Sport = 'pickleball' | 'badminton' | 'football'
 type Side = 'A' | 'B'
@@ -530,8 +521,7 @@ const createMatch = (id: number, sport: Sport, sportMatchNumber: number): MatchS
   footballScore: sport === 'football' ? createFootballScore() : undefined,
 })
 
-// eventId is local to this panel only — the Broadcaster role has to submit
-// its own event ID, same as Capturer and Commentator; it is not shared.
+
 function BroadcasterPanel() {
   const [eventId, setEventId] = useState<string | null>(null)
 
@@ -1282,7 +1272,6 @@ function FootballScoreboard({
   )
 }
 
-/* ------------------------------- Admin -------------------------------- */
 
 function AdminPanel() {
   const router = useRouter()
@@ -1443,9 +1432,7 @@ export default function Organisers() {
         contentContainerStyle={{ paddingBottom: 120 }}
         showsVerticalScrollIndicator={false}
       >
-        {/* Capturer, Commentator, and Broadcaster stay mounted (just hidden)
-            when you switch tabs, so each role keeps its own eventId/session
-            instead of losing it — the three roles never share state. */}
+
         <View style={{ display: activeTab === 'capturer' ? 'flex' : 'none' }}>
           <CapturerPanel />
         </View>
