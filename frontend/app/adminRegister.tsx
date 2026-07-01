@@ -1,7 +1,8 @@
 import { View, Text, Pressable, ScrollView, TextInput, KeyboardAvoidingView, Platform, ActivityIndicator } from 'react-native'
 import { useState } from 'react'
 import { useRouter } from 'expo-router'
-import { Building2, Badge, Phone, ArrowRight, ShieldCheck, Mail, Lock, Eye, EyeOff } from 'lucide-react-native'
+import { ArrowRight, ShieldCheck, Mail, Lock, Eye, EyeOff } from 'lucide-react-native'
+import { adminRegister } from './services/auth'
 
 export default function AdminRegister() {
   const router = useRouter()
@@ -12,27 +13,33 @@ export default function AdminRegister() {
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
 
-  const handleContinue = async () => {
-    if (!email.trim() || !password.trim()) {
-      setError('Enter your admin email and password.')
-      return
-    }
-    if (password !== confirmPassword) {
-      setError("Passwords don't match.")
-      return
-    }
-    setError(null)
-    setLoading(true)
-    try {
-      // TODO: Submit admin registration (orgName, title, phone, email, password) here
-      await new Promise((resolve) => setTimeout(resolve, 500))
-      router.push('/controlPanelRegister')
-    } catch {
-      setError('Something went wrong. Try again.')
-    } finally {
-      setLoading(false)
-    }
+const handleContinue = async () => {
+  if (!email.trim() || !password.trim()) {
+    setError("Enter your admin email and password.");
+    return;
   }
+
+  if (password !== confirmPassword) {
+    setError("Passwords don't match.");
+    return;
+  }
+
+  setError(null);
+  setLoading(true);
+
+  try {
+    const data = await adminRegister(email, password);
+    router.push("/controlPanelRegister");
+  } catch (err: any) {
+    if (err.response) {
+      setError(err.response.data.message);
+    } else {
+      setError("Unable to connect to the server.");
+    }
+  } finally {
+    setLoading(false);
+  }
+};
 
   return (
     <KeyboardAvoidingView
