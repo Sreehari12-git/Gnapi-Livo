@@ -5,9 +5,6 @@ import { Building2, Badge, Phone, ArrowRight, ShieldCheck, Mail, Lock, Eye, EyeO
 
 export default function AdminRegister() {
   const router = useRouter()
-  const [orgName, setOrgName] = useState('')
-  const [title, setTitle] = useState('')
-  const [phone, setPhone] = useState('')
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [confirmPassword, setConfirmPassword] = useState('')
@@ -16,10 +13,6 @@ export default function AdminRegister() {
   const [error, setError] = useState<string | null>(null)
 
   const handleContinue = async () => {
-    if (!orgName.trim() || !title.trim()) {
-      setError('Fill in your organisation and title to continue.')
-      return
-    }
     if (!email.trim() || !password.trim()) {
       setError('Enter your admin email and password.')
       return
@@ -71,8 +64,8 @@ export default function AdminRegister() {
         </View>
 
         {/* Form */}
-        <View className="mx-6 gap-3.5">
-          <View className="bg-white/[0.06] rounded-2xl border border-white/10 px-4 flex-row items-center">
+         <View className="mx-6 gap-3.5"> 
+          {/* <View className="bg-white/[0.06] rounded-2xl border border-white/10 px-4 flex-row items-center">
             <Building2 size={16} color="rgba(255,255,255,0.3)" />
             <TextInput
               value={orgName}
@@ -82,9 +75,9 @@ export default function AdminRegister() {
               autoCapitalize="words"
               className="flex-1 text-white py-4 pl-2.5 text-base"
             />
-          </View>
+          </View> */} 
 
-          <View className="bg-white/[0.06] rounded-2xl border border-white/10 px-4 flex-row items-center">
+          {/* <View className="bg-white/[0.06] rounded-2xl border border-white/10 px-4 flex-row items-center">
             <Badge size={16} color="rgba(255,255,255,0.3)" />
             <TextInput
               value={title}
@@ -94,9 +87,9 @@ export default function AdminRegister() {
               autoCapitalize="words"
               className="flex-1 text-white py-4 pl-2.5 text-base"
             />
-          </View>
+          </View> */}
 
-          <View className="bg-white/[0.06] rounded-2xl border border-white/10 px-4 flex-row items-center">
+          {/* <View className="bg-white/[0.06] rounded-2xl border border-white/10 px-4 flex-row items-center">
             <Phone size={16} color="rgba(255,255,255,0.3)" />
             <TextInput
               value={phone}
@@ -106,7 +99,7 @@ export default function AdminRegister() {
               keyboardType="phone-pad"
               className="flex-1 text-white py-4 pl-2.5 text-base"
             />
-          </View>
+          </View> */}
 
           <View className="bg-white/[0.06] rounded-2xl border border-white/10 px-4 flex-row items-center">
             <Mail size={16} color="rgba(255,255,255,0.3)" />
@@ -184,3 +177,4 @@ export default function AdminRegister() {
     </KeyboardAvoidingView>
   )
 }
+
